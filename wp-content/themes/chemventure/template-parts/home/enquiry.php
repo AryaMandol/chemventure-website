@@ -23,7 +23,7 @@ $factory  = chemventure_mod( 'factory_address', '' );
                         <?php if ( $factory ) : ?><p><strong>Factory:</strong> <?php echo esc_html( $factory ); ?></p><?php endif; ?>
                     </div>
                 <?php else : ?>
-                    <p>Phone, WhatsApp, email and final office/factory details can be added from Appearance → Customize → ChemVenture Homepage.</p>
+                    <p>For product, finish and commercial enquiries, please use the form.</p>
                 <?php endif; ?>
             </div>
 
@@ -33,7 +33,8 @@ $factory  = chemventure_mod( 'factory_address', '' );
             </div>
         </div>
 
-        <form class="enquiry-form" data-lead-form novalidate>
+        <form class="enquiry-form" method="post" action="<?php echo esc_url( admin_url( 'admin-ajax.php', 'relative' ) ); ?>" data-lead-form novalidate>
+            <input type="hidden" name="action" value="chemventure_submit_lead">
             <div class="form-title"><strong>Request a quote</strong><span>Fields marked * are required</span></div>
             <div class="form-row two-col">
                 <label><span>Name *</span><input type="text" name="name" autocomplete="name" maxlength="120" required></label>
@@ -63,15 +64,19 @@ $factory  = chemventure_mod( 'factory_address', '' );
             <input type="hidden" name="utm_campaign" value="">
             <input type="hidden" name="utm_content" value="">
             <input type="hidden" name="utm_term" value="">
+            <input type="hidden" name="optional_consent" value="">
             <input type="hidden" name="gclid" value="">
             <input type="hidden" name="fbclid" value="">
             <input type="hidden" name="landing_url" value="">
             <input type="hidden" name="referrer" value="">
 
-            <button class="cv-button cv-button--primary cv-button--large" type="submit" data-submit-button>Get a Quote</button>
+            <div class="form-submit-actions">
+                <button class="cv-button cv-button--primary cv-button--large" type="submit" data-submit-button disabled>Get a Quote</button>
+                <?php if ( chemventure_whatsapp_number() ) : ?><a class="cv-button cv-button--whatsapp cv-button--large" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I would like to discuss a powder coating requirement with Green Paints.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="enquiry_form"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a><?php endif; ?>
+            </div>
             <p class="form-privacy">Your details are used only to respond to this enquiry.<?php if ( chemventure_privacy_policy_url() ) : ?> <a href="<?php echo esc_url( chemventure_privacy_policy_url() ); ?>">Read our Privacy Policy.</a><?php endif; ?></p>
             <p class="form-status" aria-live="polite" data-form-status></p>
-            <noscript><p class="form-status is-error">JavaScript is required to submit this form online. Please use the contact details shown on this page.</p></noscript>
+            <noscript><p class="form-status is-error">Please enable JavaScript to submit an enquiry, or contact our team directly.</p></noscript>
         </form>
     </div>
 </section>

@@ -46,12 +46,11 @@ function chemventure_enqueue_assets() {
         'chemventure-theme',
         'ChemVentureConfig',
         array(
-            'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
+            'ajaxUrl'          => admin_url( 'admin-ajax.php', 'relative' ),
             'leadAction'       => 'chemventure_submit_lead',
-            'leadNonce'        => wp_create_nonce( 'chemventure_submit_lead' ),
             'trackingEnabled'  => chemventure_tracking_enabled(),
             'gtmId'            => chemventure_gtm_id(),
-            'consentVersion'   => '2',
+            'consentVersion'   => '3',
             'privacyPolicyUrl' => chemventure_privacy_policy_url(),
         )
     );

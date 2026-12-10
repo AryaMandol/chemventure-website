@@ -13,11 +13,11 @@ $fallback = CHEMVENTURE_THEME_URI . '/assets/images/powder-spray-yellow.png';
     <div class="cv-container hero-content">
         <div class="hero-copy" data-reveal>
             <p class="home-eyebrow"><?php echo esc_html( chemventure_mod( 'hero_eyebrow', 'Green Paints by ChemVenture India' ) ); ?></p>
-            <h1><?php echo esc_html( chemventure_mod( 'hero_title', 'Industrial powder coatings built for reliable performance.' ) ); ?></h1>
-            <p class="hero-lead"><?php echo esc_html( chemventure_mod( 'hero_lead', 'Epoxy, epoxy polyester hybrid and pure polyester powder coating solutions for consistent finish, protection and dependable application.' ) ); ?></p>
+            <h1><?php echo esc_html( chemventure_mod( 'hero_title', 'Industrial powder coatings. Built to perform.' ) ); ?></h1>
+            <p class="hero-lead"><?php echo esc_html( chemventure_mod( 'hero_lead', 'Epoxy, hybrid and polyester powder coatings for consistent finishes and reliable surface protection.' ) ); ?></p>
             <div class="hero-actions">
                 <a class="cv-button cv-button--primary cv-button--large" href="#enquiry">Get a Quote</a>
-                <a class="cv-button cv-button--whatsapp cv-button--large" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I am interested in Green Paints powder coating solutions. Please help me with my requirement.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="hero"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a>
+                <?php if ( chemventure_whatsapp_number() ) : ?><a class="cv-button cv-button--whatsapp cv-button--large" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I am interested in Green Paints powder coating solutions. Please help me with my requirement.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="hero"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a><?php endif; ?>
 
             </div>
             <a class="hero-explore" href="#products">Explore powder coating products <span aria-hidden="true">&#8594;</span></a>

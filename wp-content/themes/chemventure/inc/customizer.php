@@ -34,8 +34,8 @@ function chemventure_customize_register( $wp_customize ) {
     );
 
     chemventure_add_text_control( $wp_customize, 'hero_eyebrow', 'chemventure_home_hero', __( 'Hero eyebrow', 'chemventure' ), 'Green Paints by ChemVenture India' );
-    chemventure_add_text_control( $wp_customize, 'hero_title', 'chemventure_home_hero', __( 'Hero title', 'chemventure' ), 'Industrial powder coatings built for reliable performance.', 'sanitize_textarea_field', 'textarea' );
-    chemventure_add_text_control( $wp_customize, 'hero_lead', 'chemventure_home_hero', __( 'Hero supporting copy', 'chemventure' ), 'Epoxy, epoxy polyester hybrid and pure polyester powder coating solutions for consistent finish, protection and dependable application.', 'sanitize_textarea_field', 'textarea' );
+    chemventure_add_text_control( $wp_customize, 'hero_title', 'chemventure_home_hero', __( 'Hero title', 'chemventure' ), 'Industrial powder coatings. Built to perform.', 'sanitize_textarea_field', 'textarea' );
+    chemventure_add_text_control( $wp_customize, 'hero_lead', 'chemventure_home_hero', __( 'Hero supporting copy', 'chemventure' ), 'Epoxy, hybrid and polyester powder coatings for consistent finishes and reliable surface protection.', 'sanitize_textarea_field', 'textarea' );
 
     $wp_customize->add_section(
         'chemventure_home_images',
@@ -75,7 +75,7 @@ function chemventure_customize_register( $wp_customize ) {
     );
 
     chemventure_add_text_control( $wp_customize, 'contact_phone', 'chemventure_contact', __( 'Phone', 'chemventure' ), '', 'sanitize_text_field' );
-    chemventure_add_text_control( $wp_customize, 'contact_whatsapp', 'chemventure_contact', __( 'WhatsApp number', 'chemventure' ), '9903645467', 'sanitize_text_field' );
+    chemventure_add_text_control( $wp_customize, 'contact_whatsapp', 'chemventure_contact', __( 'WhatsApp number', 'chemventure' ), '', 'sanitize_text_field' );
     chemventure_add_text_control( $wp_customize, 'contact_email', 'chemventure_contact', __( 'Sales email', 'chemventure' ), '', 'sanitize_email', 'email' );
     chemventure_add_text_control( $wp_customize, 'corporate_office', 'chemventure_contact', __( 'Corporate office', 'chemventure' ), '', 'sanitize_textarea_field', 'textarea' );
     chemventure_add_text_control( $wp_customize, 'factory_address', 'chemventure_contact', __( 'Factory', 'chemventure' ), '', 'sanitize_textarea_field', 'textarea' );

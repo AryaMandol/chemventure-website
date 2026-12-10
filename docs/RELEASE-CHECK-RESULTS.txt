@@ -1,0 +1,56 @@
+Isolated source checks, not a WordPress integration or penetration test.
+
+PASS: GET rejected
+PASS: cross-site rejected
+PASS: invalid nonce rejected
+PASS: array input rejected
+PASS: oversized input rejected
+PASS: invalid phone rejected
+PASS: invalid email rejected
+PASS: honeypot not stored
+PASS: valid enquiry; no click IDs absent consent
+PASS: URL query/fragment and referrer path stripped
+PASS: consented click ID retained
+PASS: lead access requires manage_options
+PASS: private lead admin capability and no REST
+PASS: CSV cell escaped: "=SUM(1,2)"
+PASS: CSV cell escaped: "+123"
+PASS: CSV cell escaped: "-1"
+PASS: CSV cell escaped: "@x"
+PASS: CSV cell escaped: "\t=1"
+PASS: CSV cell escaped: "  =x"
+Total: 19 checks
+
+No syntax errors detected in theme/404.php
+No syntax errors detected in theme/template-parts/home/resources.php
+No syntax errors detected in theme/template-parts/home/about.php
+No syntax errors detected in theme/template-parts/home/proof.php
+No syntax errors detected in theme/template-parts/home/finishes.php
+No syntax errors detected in theme/template-parts/home/hero.php
+No syntax errors detected in theme/template-parts/home/benefits.php
+No syntax errors detected in theme/template-parts/home/products.php
+No syntax errors detected in theme/template-parts/home/quality.php
+No syntax errors detected in theme/template-parts/home/enquiry.php
+No syntax errors detected in theme/template-parts/home/operations.php
+No syntax errors detected in theme/index.php
+No syntax errors detected in theme/functions.php
+No syntax errors detected in theme/page.php
+No syntax errors detected in theme/front-page.php
+No syntax errors detected in theme/header.php
+No syntax errors detected in theme/footer.php
+No syntax errors detected in theme/inc/release-readiness.php
+No syntax errors detected in theme/inc/seo.php
+No syntax errors detected in theme/inc/hardening.php
+No syntax errors detected in theme/inc/tracking.php
+No syntax errors detected in theme/inc/legal-pages.php
+No syntax errors detected in theme/inc/customizer.php
+No syntax errors detected in theme/inc/leads.php
+No syntax errors detected in theme/inc/helpers.php
+No syntax errors detected in theme/inc/setup.php
+No syntax errors detected in theme/inc/enqueue.php
+No syntax errors detected in theme/inc/privacy.php
+
+JavaScript syntax: PASS
+Theme JSON parse: PASS
+HTML template harness: 10 WhatsApp links when configured, 0 when blank; three product links in both cases; unique IDs, H1, POST form, disabled initial submit: PASS
+Chromium local navigation blocked; no browser or live WP tests claimed.

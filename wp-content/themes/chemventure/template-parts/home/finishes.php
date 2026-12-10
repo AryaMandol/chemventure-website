@@ -32,10 +32,10 @@
         </div>
 
         <div class="finish-bottom" data-reveal>
-            <p><strong>Choosing a finish?</strong> These are illustrative treatments, not calibrated product swatches. Please confirm physical shades and textures with ChemVenture.</p>
+            <p><strong>Choosing a finish?</strong> Illustrative surfaces, not a colour catalogue. Finish availability varies by coating system; confirm physical samples with our team.</p>
             <div class="finish-bottom__actions">
-                <a class="cv-button cv-button--primary" href="#enquiry" data-finish-enquiry>Discuss Finish Options</a>
-                <a class="cv-button cv-button--whatsapp" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I need help selecting a colour or finish for a Green Paints powder coating requirement.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="finishes"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a>
+                <a class="cv-button cv-button--primary" href="#enquiry" data-resource-request="finish selection">Discuss Finish Options</a>
+                <?php if ( chemventure_whatsapp_number() ) : ?><a class="cv-button cv-button--whatsapp" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I need help selecting a colour or finish for a Green Paints powder coating requirement.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="finishes"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a><?php endif; ?>
             </div>
         </div>
     </div>

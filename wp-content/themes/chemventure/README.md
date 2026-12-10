@@ -1,80 +1,16 @@
 # ChemVenture Green Paints Theme
 
-Custom lightweight WordPress theme for ChemVenture India Private Limited and the Green Paints powder coating brand.
+**Version:** `1.0.0-rc.1`
 
-## Theme Version
+A lightweight custom WordPress theme for the Green Paints industrial powder coating website. It includes the responsive homepage, native enquiry storage, administrator-only lead access, contextual WhatsApp links, resource enquiries, SEO metadata and consent-controlled GTM integration.
 
-`0.5.2`
+## Administration
 
-## Implemented
+- Appearance > Customize > ChemVenture Homepage: copy, imagery, contact, resources and tracking.
+- Settings > Privacy: assign the published Privacy Policy.
+- Pages: publish the reviewed Privacy Policy and Cookie Policy shortcodes.
+- Leads: administrator-only lead review and export.
 
-- responsive single-page homepage
-- custom logo and native WordPress menus
-- hero, product, finish, quality, operations, resources and enquiry sections
-- content-driven desktop image height for split sections
-- Customizer-managed homepage copy, imagery, contact information and resources
-- native WordPress lead capture and lead administration
-- campaign attribution and CSV export
-- GTM-ready data-layer events
-- consent-gated GTM loading
-- front-page SEO metadata and social previews when no dedicated SEO plugin is active
-- Organization and WebSite JSON-LD schema
-- local/development `noindex` protection
-- privacy-policy integration
-- responsive and reduced-motion behaviour
-- progressive enhancement when JavaScript is unavailable
-- conservative front-end security headers
+## Configuration and deployment
 
-## Homepage Administration
-
-Go to:
-
-```text
-Appearance → Customize → ChemVenture Homepage
-```
-
-Available sections:
-
-- Hero Content
-- Homepage Images
-- About Content
-- Contact Details
-- Technical Resources
-- Leads & Tracking
-- SEO & Privacy
-
-## Leads
-
-Stored enquiries are available at:
-
-```text
-WP Admin → Leads
-```
-
-## Privacy
-
-Set the WordPress Privacy Policy page under:
-
-```text
-Settings → Privacy
-```
-
-When GTM is configured and enabled, the theme displays a binary consent control and does not load GTM until analytics/measurement consent is accepted.
-
-## Requirements
-
-- WordPress 6.5+
-- PHP 8.1+
-
-## Design Principle
-
-The approved CV-01 design master remains the visual reference. Production changes should preserve its professional B2B industrial presentation unless explicitly approved.
-
-
-## Legal policies
-
-Theme version 0.5.2 adds staging-approval fixes, a reliable Privacy Policy footer fallback, section-specific WhatsApp lead capture, and additional lightweight hardening. The WhatsApp number is managed from Appearance → Customize → ChemVenture Homepage → Contact Details.
-
-## CV-05F Visual Correction
-
-Theme 0.5.6 updates the B2B visual presentation without changing the lead-capture, tracking, contact configuration, policy or footer logic. The image/text equal-height desktop behaviour is retained. See the project `docs/CV-05F-VISUAL-CORRECTION.md`.
+Configure actual client contacts, notification email and approved local Media Library photographs before production. Do not enable optional tracking until the production container is configured and consent tested. Keep the theme separate from WordPress core and runtime data. See the repository `docs/CV-06-RELEASE-CANDIDATE.md` for the release gates and verification process.

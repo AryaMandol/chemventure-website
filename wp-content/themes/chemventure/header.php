@@ -52,7 +52,7 @@ $phone = chemventure_mod( 'contact_phone', '' );
         </nav>
 
         <div class="cv-header-actions">
-            <a class="cv-button cv-button--whatsapp cv-button--small cv-header-whatsapp" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I would like to discuss a Green Paints powder coating requirement.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="header"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a>
+            <?php if ( chemventure_whatsapp_number() ) : ?><a class="cv-button cv-button--whatsapp cv-button--small cv-header-whatsapp" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I would like to discuss a Green Paints powder coating requirement.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="header"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a><?php endif; ?>
             <a class="cv-button cv-button--primary cv-button--small" href="<?php echo esc_url( home_url( '/#enquiry' ) ); ?>">Get a Quote</a>
             <button class="cv-menu-toggle" type="button" aria-expanded="false" aria-controls="cv-mobile-menu" data-cv-menu-toggle>
                 <span></span><span></span><span></span>
@@ -78,7 +78,7 @@ $phone = chemventure_mod( 'contact_phone', '' );
             </nav>
             <div class="cv-mobile-menu__actions">
                 <a class="cv-button cv-button--primary" href="<?php echo esc_url( home_url( '/#enquiry' ) ); ?>">Get a Quote</a>
-                <a class="cv-button cv-button--whatsapp" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I would like to discuss a Green Paints powder coating requirement.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="mobile_menu"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a>
+                <?php if ( chemventure_whatsapp_number() ) : ?><a class="cv-button cv-button--whatsapp" href="<?php echo esc_url( chemventure_whatsapp_href( '', 'Hi, I would like to discuss a Green Paints powder coating requirement.' ) ); ?>" target="_blank" rel="noopener" data-cv-event="whatsapp_click" data-cv-location="mobile_menu"><?php chemventure_whatsapp_icon(); ?><span>WhatsApp</span></a><?php endif; ?>
             </div>
         </div>
     </div>

@@ -986,3 +986,12 @@ html.no-js .cv-menu-toggle {
   .cv-header-actions { margin-left: auto; }
 }
 @media (max-width: 980px) { .cv-header-actions { margin-left: auto; } }
+
+/* Release candidate: accessible navigation and consent on short viewports. */
+.cv-whatsapp-icon { width: 17px; height: 17px; max-width: 17px; max-height: 17px; flex: 0 0 17px; }
+.cv-cookie-consent { inset: 0; display: flex; align-items: flex-end; overflow: auto; }
+.cv-cookie-consent__panel { max-height: calc(100dvh - 36px); overflow: auto; }
+.cv-footer-cta__actions { justify-content: start; }
+.cv-footer-legal a, .cv-footer-legal button { color: #d3e2d6; }
+.cv-mobile-menu { max-height: calc(100dvh - var(--cv-header-height)); overflow-y: auto; overscroll-behavior: contain; }
+@media(max-width:720px) { .cv-cookie-consent__panel { max-height: calc(100dvh - 24px); } }

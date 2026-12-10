@@ -154,7 +154,7 @@ function chemventure_privacy_policy_shortcode() {
     ob_start();
     ?>
     <div class="cv-legal-policy">
-        <p class="cv-legal-policy__updated"><strong>Last updated:</strong> September 2026</p>
+        <p class="cv-legal-policy__updated"><strong>Last updated:</strong> December 2026</p>
         <p>ChemVenture India Private Limited ("ChemVenture", "we", "us" or "our") operates this website for its Green Paints powder coating business. This Privacy Policy explains how we collect, use, store and share personal data when you browse the website, submit an enquiry, request a quote, contact us or interact with campaign links.</p>
 
         <div class="cv-legal-policy__summary">
@@ -178,7 +178,7 @@ function chemventure_privacy_policy_shortcode() {
             <p>When you submit the website enquiry or quote form, we may collect your name, company, phone or WhatsApp number, email address, product interest and the requirement or message you provide. If you contact us by phone, WhatsApp or email, we may also retain the information contained in that communication.</p>
 
             <h3>Enquiry and campaign context</h3>
-            <p>To understand how an enquiry reached us, the site may attach first-party campaign information such as UTM source, medium, campaign, content or term, advertising click identifiers such as gclid or fbclid when present, the landing-page URL and referrer. This information is used with the enquiry for attribution and follow-up.</p>
+            <p>To understand how an enquiry reached us, the site may attach first-party campaign information such as UTM source, medium, campaign, content or term, advertising click identifiers such as gclid or fbclid when present, the landing-page URL without its query string or fragment, and the referring site origin. Advertising click identifiers and session attribution storage are used only when optional measurement is accepted. This information is used with the enquiry for attribution and follow-up.</p>
 
             <h3>Website and measurement data</h3>
             <p>Necessary technical information may be processed by the website or hosting environment to deliver pages, prevent abuse and maintain security. If you accept optional measurement, Google Tag Manager may load analytics or campaign-measurement services configured by ChemVenture, which can collect device, browser, page-view, interaction and campaign information according to those providers' settings and privacy terms.</p>
@@ -258,7 +258,7 @@ function chemventure_cookie_policy_shortcode() {
     ob_start();
     ?>
     <div class="cv-legal-policy">
-        <p class="cv-legal-policy__updated"><strong>Last updated:</strong> September 2026</p>
+        <p class="cv-legal-policy__updated"><strong>Last updated:</strong> December 2026</p>
         <p>This Cookie Policy explains how the Green Paints website operated by ChemVenture India Private Limited uses cookies, local storage, session storage and similar browser technologies.</p>
 
         <div class="cv-legal-policy__summary">
@@ -278,7 +278,7 @@ function chemventure_cookie_policy_shortcode() {
                     <thead><tr><th>Category</th><th>Purpose</th><th>Examples</th><th>When used</th></tr></thead>
                     <tbody>
                         <tr><td><strong>Necessary</strong></td><td>Remember privacy choices and support core website/security functions.</td><td><code>chemventure_cookie_consent</code> in browser local storage; WordPress/security cookies where technically required.</td><td>As needed for the site to function.</td></tr>
-                        <tr><td><strong>Enquiry attribution</strong></td><td>Keep limited campaign context during the current browsing session so a submitted enquiry can be associated with the page or campaign that generated it.</td><td><code>chemventure_campaign_attribution</code> in session storage; UTM parameters; landing URL; referrer; gclid/fbclid when present.</td><td>During the current session and when an enquiry is submitted.</td></tr>
+                        <tr><td><strong>Enquiry attribution</strong></td><td>Keep limited campaign context during the current browsing session so a submitted enquiry can be associated with the page or campaign that generated it.</td><td><code>chemventure_campaign_attribution</code> in session storage; UTM parameters; landing URL without query or fragment; referring site origin. Click identifiers and session storage are used only with optional consent.</td><td>At enquiry submission; session storage only after optional consent.</td></tr>
                         <tr><td><strong>Optional analytics & campaign measurement</strong></td><td>Measure visits, interactions, conversions and advertising/campaign performance.</td><td>Tags configured through Google Tag Manager, such as Google Analytics 4 or Meta Pixel. These providers may set their own cookies or identifiers.</td><td>Only after you choose <strong>Accept optional</strong>.</td></tr>
                     </tbody>
                 </table>
@@ -303,7 +303,7 @@ function chemventure_cookie_policy_shortcode() {
 
         <section>
             <h2>5. How long browser storage remains</h2>
-            <p>The consent choice remains in browser local storage until it is replaced, cleared, or the consent version changes. Session attribution storage normally ends with the browser session. Third-party analytics or advertising cookies, when accepted and configured, follow the retention settings of those services and the browser.</p>
+            <p>The consent choice is stored for up to 180 days unless replaced, cleared, or the consent version changes. Session attribution storage normally ends with the browser session. Third-party analytics or advertising cookies, when accepted and configured, follow the retention settings of those services and the browser.</p>
         </section>
 
         <section>

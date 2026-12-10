@@ -30,9 +30,9 @@ add_action( 'send_headers', 'chemventure_security_headers' );
 function chemventure_environment_robots( $robots ) {
     $host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ) : '';
     $non_production = 'production' !== wp_get_environment_type();
-    $local_domain   = str_ends_with( $host, '.local' ) || 'localhost' === $host || str_starts_with( $host, 'localhost:' );
+    $public_host = in_array( $host, array( 'chemventure.in', 'www.chemventure.in' ), true );
 
-    if ( $non_production || $local_domain ) {
+    if ( $non_production || ! $public_host ) {
         $robots['noindex']   = true;
         $robots['nofollow']  = true;
         $robots['noarchive'] = true;

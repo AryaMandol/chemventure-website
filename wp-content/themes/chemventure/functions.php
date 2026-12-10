@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CHEMVENTURE_THEME_VERSION', '0.5.6' );
+define( 'CHEMVENTURE_THEME_VERSION', '1.0.0-rc.1' );
 define( 'CHEMVENTURE_THEME_DIR', get_template_directory() );
 define( 'CHEMVENTURE_THEME_URI', get_template_directory_uri() );
 
@@ -23,3 +23,5 @@ require_once CHEMVENTURE_THEME_DIR . '/inc/seo.php';
 require_once CHEMVENTURE_THEME_DIR . '/inc/privacy.php';
 require_once CHEMVENTURE_THEME_DIR . '/inc/legal-pages.php';
 require_once CHEMVENTURE_THEME_DIR . '/inc/hardening.php';
+
+require_once CHEMVENTURE_THEME_DIR . '/inc/release-readiness.php';

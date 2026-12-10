@@ -15,8 +15,9 @@
 
   window.dataLayer = window.dataLayer || [];
 
+  let optionalConsent = false;
   const track = (eventName, data = {}) => {
-    if (!eventName) return;
+    if (!eventName || !optionalConsent || !config.trackingEnabled) return;
     window.dataLayer.push({
       event: eventName,
       page_path: window.location.pathname,
@@ -34,6 +35,8 @@
     try {
       const stored = JSON.parse(window.localStorage.getItem(consentStorageKey) || 'null');
       if (!stored || stored.version !== consentVersion) return null;
+      const age = Date.now() - Date.parse(stored.updatedAt);
+      if (!Number.isFinite(age) || age < 0 || age > 180 * 86400000) return null;
       if (!['analytics', 'necessary'].includes(stored.status)) return null;
       return stored;
     } catch (error) {
@@ -48,8 +51,9 @@
         status,
         updatedAt: new Date().toISOString(),
       }));
+      return true;
     } catch (error) {
-      // If storage is blocked, the user's choice applies to the current page only.
+      return false;
     }
   };
 
@@ -81,27 +85,37 @@
   };
 
   const applyConsent = (status, persist = true) => {
-    if (persist) saveConsent(status);
+    const saved = !persist || saveConsent(status);
+    optionalConsent = status === 'analytics';
 
     if (status === 'analytics') {
       // Events from before consent must not be sent retroactively when GTM starts.
       if (!gtmLoaded) window.dataLayer.length = 0;
       track('consent_update', { analytics_consent: 'granted' });
       loadGtm();
+      attribution = captureAttribution();
+      fillAttributionFields();
       hideConsent();
       return;
     }
 
-    track('consent_update', { analytics_consent: 'denied' });
+    try { window.sessionStorage.removeItem('chemventure_campaign_attribution'); } catch (_) {}
+    attribution = captureAttribution();
+    fillAttributionFields();
     hideConsent();
     // GTM scripts already running cannot be unloaded reliably. Reload with the
     // newly saved Necessary-only choice so no optional measurement loads again.
-    if (gtmLoaded) window.location.reload();
+    if (gtmLoaded) {
+      (function () { window.dataLayer.push(arguments); })('consent', 'update', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+      if (saved) window.location.reload();
+      else window.location.replace(window.location.origin + window.location.pathname + window.location.hash);
+    }
   };
 
   if (config.trackingEnabled) {
     const storedConsent = readConsent();
     if (storedConsent?.status === 'analytics') {
+      optionalConsent = true;
       loadGtm();
     } else if (!storedConsent) {
       showConsent();
@@ -163,12 +177,21 @@
   }
 
   document.querySelectorAll('img[data-fallback]').forEach((img) => {
-    img.addEventListener('error', () => {
+    const fallbackImage = () => {
       const fallback = img.dataset.fallback;
       if (!fallback || img.dataset.fallbackApplied === 'true') return;
       img.dataset.fallbackApplied = 'true';
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      if (img.dataset.fallbackAlt) {
+        img.alt = img.dataset.fallbackAlt;
+        const caption = img.parentElement?.querySelector('.media-caption, .operations-caption');
+        if (caption) caption.textContent = img.dataset.fallbackAlt;
+      }
       img.src = fallback;
-    }, { once: true });
+    };
+    img.addEventListener('error', fallbackImage, { once: true });
+    if (img.complete && !img.naturalWidth) fallbackImage();
   });
 
   const attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
@@ -194,20 +217,21 @@
     const params = new URLSearchParams(window.location.search);
     const current = {};
     let hasCampaignValue = false;
-
     attributionKeys.forEach((key) => {
-      const value = (params.get(key) || '').trim();
+      const isClickId = key === 'gclid' || key === 'fbclid';
+      const value = isClickId && !optionalConsent ? '' : (params.get(key) || '').trim().slice(0, isClickId ? 300 : 160);
       current[key] = value;
       if (value) hasCampaignValue = true;
     });
-
-    const stored = readStoredAttribution();
-    const result = hasCampaignValue ? current : { ...stored };
-
-    if (!result.landing_url) result.landing_url = window.location.href;
-    if (!result.referrer) result.referrer = document.referrer || '';
-
-    if (hasCampaignValue || !stored.landing_url) writeStoredAttribution(result);
+    const stored = optionalConsent ? readStoredAttribution() : {};
+    const result = hasCampaignValue ? current : { ...stored, ...Object.fromEntries(Object.entries(current).filter(([, value]) => value)) };
+    result.landing_url = (result.landing_url || window.location.origin + window.location.pathname).split(/[?#]/)[0].slice(0, 500);
+    try { result.referrer = result.referrer ? new URL(result.referrer).origin : (document.referrer ? new URL(document.referrer).origin : ''); }
+    catch (_) { result.referrer = ''; }
+    if (!optionalConsent) {
+      result.gclid = ''; result.fbclid = '';
+      try { window.sessionStorage.removeItem(attributionStorageKey); } catch (_) {}
+    } else if (hasCampaignValue || !stored.landing_url) writeStoredAttribution(result);
     return result;
   };
 
@@ -215,6 +239,8 @@
 
   const fillAttributionFields = () => {
     if (!form) return;
+    const consentField = form.querySelector('[name="optional_consent"]');
+    if (consentField) consentField.value = optionalConsent ? 'granted' : '';
     [...attributionKeys, 'landing_url', 'referrer'].forEach((key) => {
       const field = form.querySelector(`[name="${key}"]`);
       if (field) field.value = attribution[key] || '';
@@ -257,7 +283,7 @@
   document.querySelectorAll('a[href*="#enquiry"]').forEach((link) => {
     if (link.matches('[data-product-link]')) return;
     link.addEventListener('click', () => {
-      track('quote_cta_click', { link_text: (link.textContent || '').trim().slice(0, 80) });
+      track('quote_cta_click', { link_location: link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'homepage' });
     });
   });
 
@@ -280,55 +306,66 @@
   };
 
   if (form) {
+    let submitting = false;
     const startForm = () => {
       if (formStarted) return;
       formStarted = true;
+      formSubmitted = false;
       track('form_start', { form_name: 'quote_request' });
     };
 
     form.addEventListener('focusin', startForm, { once: true });
     form.addEventListener('input', (event) => {
       startForm();
-      if (event.target.matches('input, select, textarea')) event.target.classList.remove('is-invalid');
+      if (event.target.matches('input, select, textarea')) { event.target.classList.remove('is-invalid'); event.target.removeAttribute('aria-invalid'); }
       setFormStatus('');
     });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-
-      const requiredFields = [...form.querySelectorAll('[required]')];
-      requiredFields.forEach((field) => field.classList.toggle('is-invalid', !field.checkValidity()));
+      if (submitting) return;
+      const fields = [...form.querySelectorAll('input, select, textarea')].filter(field => field.willValidate);
+      fields.forEach((field) => {
+        const invalid = !field.checkValidity();
+        field.classList.toggle('is-invalid', invalid);
+        if (invalid) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+      });
 
       if (!form.checkValidity()) {
-        setFormStatus('Please complete the required fields before submitting.', 'error');
+        setFormStatus('Please check the highlighted fields before submitting.', 'error');
         track('form_error', { form_name: 'quote_request', error_type: 'validation' });
         const firstInvalid = form.querySelector('.is-invalid');
         if (firstInvalid) firstInvalid.focus();
         return;
       }
 
-      if (!config.ajaxUrl || !config.leadNonce || !config.leadAction) {
+      if (!config.ajaxUrl || !config.leadAction) {
         setFormStatus('The form service is not configured. Please contact the ChemVenture team directly.', 'error');
         return;
       }
 
       fillAttributionFields();
       const formData = new FormData(form);
-      formData.append('action', config.leadAction);
-      formData.append('nonce', config.leadNonce);
-
+      formData.set('action', config.leadAction);
+      submitting = true;
       setSubmitState(true);
       setFormStatus('');
 
       try {
+        const nonceResponse = await fetch(config.ajaxUrl, { method: 'POST', body: new URLSearchParams({ action: 'chemventure_lead_nonce' }), credentials: 'same-origin', cache: 'no-store' });
+        const noncePayload = await nonceResponse.json();
+        if (!nonceResponse.ok || !noncePayload.success || !noncePayload.data?.nonce) throw new Error('The enquiry service is temporarily unavailable. Please try again.');
+        formData.set('nonce', noncePayload.data.nonce);
         const response = await fetch(config.ajaxUrl, {
           method: 'POST',
           body: formData,
           credentials: 'same-origin',
+          cache: 'no-store',
           headers: { 'X-Requested-With': 'XMLHttpRequest' },
         });
 
-        const payload = await response.json();
+        const payload = await response.json().catch(() => null);
+        if (!payload) throw new Error('The enquiry service is temporarily unavailable. Please try again.');
         const message = payload?.data?.message || 'We could not submit your request right now.';
 
         if (!response.ok || !payload.success) {
@@ -340,21 +377,21 @@
         track('form_submit', {
           form_name: 'quote_request',
           product_name: productSelect ? productSelect.value : '',
-          utm_source: attribution.utm_source || '',
-          utm_medium: attribution.utm_medium || '',
-          utm_campaign: attribution.utm_campaign || '',
         });
 
         form.reset();
+        formStarted = false;
         fillAttributionFields();
       } catch (error) {
         setFormStatus(error.message || 'We could not submit your request right now. Please try again.', 'error');
         track('form_error', { form_name: 'quote_request', error_type: 'submission' });
       } finally {
+        submitting = false;
         setSubmitState(false);
       }
     });
 
+    if (submitButton) submitButton.disabled = false;
     window.addEventListener('pagehide', () => {
       if (formStarted && !formSubmitted) {
         track('form_abandon', { form_name: 'quote_request' });
@@ -412,8 +449,10 @@
 
   updateHeader();
   trackScrollDepth();
+  let scrollPending = false;
   window.addEventListener('scroll', () => {
-    updateHeader();
-    trackScrollDepth();
+    if (scrollPending) return;
+    scrollPending = true;
+    window.requestAnimationFrame(() => { updateHeader(); trackScrollDepth(); scrollPending = false; });
   }, { passive: true });
 })();

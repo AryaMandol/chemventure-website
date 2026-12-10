@@ -1,12 +1,12 @@
 # ChemVenture India Private Limited - Privacy Policy
 
-**Last updated: September 2026**
+**Last updated: December 2026**
 
 ChemVenture India Private Limited ("ChemVenture", "we", "us" or "our") operates the Green Paints website. This policy explains how personal data is handled when a visitor browses the website, submits an enquiry or quote request, contacts ChemVenture, or arrives through a marketing campaign.
 
 ## Information collected
 
-The website may collect name, company, phone or WhatsApp number, email address, product interest and enquiry text. It may also associate a submitted enquiry with campaign context such as UTM source, medium, campaign, content or term, landing URL, referrer and advertising click identifiers such as gclid or fbclid when present.
+The website may collect name, company, phone or WhatsApp number, email address, product interest and enquiry text. It may also associate a submitted enquiry with campaign context such as UTM source, medium, campaign, content or term, landing URL without query or fragment, and the referring site origin. Advertising click identifiers such as gclid or fbclid are attached only after optional measurement is accepted.
 
 Necessary technical information may be processed by the website and hosting environment for delivery, abuse prevention and security. Optional analytics or campaign-measurement services are loaded only after the visitor accepts optional measurement.
 
@@ -24,7 +24,7 @@ Enquiry and business-contact records are retained only for as long as reasonably
 
 ## Cookies and measurement
 
-The website uses limited browser storage for necessary preferences and enquiry attribution. Optional analytics and campaign-measurement technologies are blocked until accepted. Visitors can change their optional measurement choice from Cookie settings in the footer.
+The website uses limited browser storage for privacy preferences. Session attribution storage is used only after optional consent; campaign parameters on the current page may still accompany a submitted enquiry. Optional analytics and campaign-measurement technologies are blocked until accepted. Visitors can change their optional measurement choice from Cookie settings in the footer.
 
 ## Your choices
 

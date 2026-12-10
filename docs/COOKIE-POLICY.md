@@ -1,6 +1,6 @@
 # Green Paints Website - Cookie Policy
 
-**Last updated: September 2026**
+**Last updated: December 2026**
 
 This Cookie Policy explains how the Green Paints website operated by ChemVenture India Private Limited uses cookies, local storage, session storage and similar browser technologies.
 
@@ -10,7 +10,7 @@ Necessary browser storage can be used to remember privacy choices and support co
 
 ## Enquiry attribution
 
-During a browsing session, the website can temporarily store campaign context under `chemventure_campaign_attribution`, including UTM values, landing URL, referrer and advertising click identifiers when present. This allows a submitted enquiry to be associated with the campaign or page that generated it.
+When optional measurement is accepted, the website can temporarily store campaign context under `chemventure_campaign_attribution` for the browsing session. Landing URLs are recorded without query strings or fragments and referrers are restricted to the site origin. Current-page UTM values can accompany a submitted enquiry without optional storage. Advertising click identifiers are included only after optional consent.
 
 ## Optional analytics and campaign measurement
 
@@ -22,7 +22,7 @@ Visitors can reopen the consent panel using **Cookie settings** in the footer. C
 
 ## Retention
 
-The consent choice remains in browser local storage until it is replaced, cleared or the consent version changes. Session attribution normally ends with the browsing session. Third-party analytics or advertising cookies, when accepted and configured, follow the retention settings of those services and the browser.
+The consent choice is stored for up to 180 days unless replaced, cleared or the consent version changes. Rejecting optional measurement clears session attribution storage; withdrawing consent reloads the site without GTM. Previously created third-party cookies are subject to browser and provider controls. Session attribution normally ends with the browsing session. Third-party analytics or advertising cookies, when accepted and configured, follow the retention settings of those services and the browser.
 
 ## Contact
 

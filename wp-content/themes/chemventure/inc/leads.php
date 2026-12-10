@@ -39,23 +39,90 @@ function chemventure_register_lead_post_type() {
             'menu_icon'           => 'dashicons-email-alt',
             'menu_position'       => 26,
             'supports'            => array( 'title' ),
-            'capability_type'     => 'post',
+            'capability_type'     => array( 'cv_lead', 'cv_leads' ),
+            'publicly_queryable'  => false,
+            'rewrite'             => false,
+            'query_var'           => false,
             'map_meta_cap'        => true,
             'capabilities'        => array(
-                'create_posts' => 'do_not_allow',
+                'create_posts'           => 'do_not_allow',
+                'edit_posts'             => 'manage_options',
+                'edit_others_posts'      => 'manage_options',
+                'publish_posts'          => 'manage_options',
+                'read_private_posts'     => 'manage_options',
+                'delete_posts'           => 'manage_options',
+                'delete_private_posts'   => 'manage_options',
+                'delete_published_posts' => 'manage_options',
+                'delete_others_posts'    => 'manage_options',
+                'edit_private_posts'     => 'manage_options',
+                'edit_published_posts'   => 'manage_options',
+                'read'                   => 'manage_options',
             ),
         )
     );
 }
 add_action( 'init', 'chemventure_register_lead_post_type' );
 
+// A lead is private business data, not an ordinary editorial post.
+function chemventure_lead_access( $caps, $cap, $user_id, $args ) {
+    if ( in_array( $cap, array( 'read_post', 'edit_post', 'delete_post', 'read_cv_lead', 'edit_cv_lead', 'delete_cv_lead' ), true ) && ! empty( $args[0] ) && 'cv_lead' === get_post_type( $args[0] ) ) {
+        return array( 'manage_options' );
+    }
+    return $caps;
+}
+add_filter( 'map_meta_cap', 'chemventure_lead_access', 20, 4 );
+
+function chemventure_lead_post_only() {
+    if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || 'cross-site' === ( $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '' ) ) {
+        wp_send_json_error( array( 'message' => 'Please submit your request from the website.' ), 403 );
+    }
+    nocache_headers();
+}
+
+// Public form nonce is a freshness check, not authentication or bot protection.
+function chemventure_refresh_lead_nonce() {
+    chemventure_lead_post_only();
+    wp_send_json_success( array( 'nonce' => wp_create_nonce( 'chemventure_submit_lead' ) ) );
+}
+add_action( 'wp_ajax_nopriv_chemventure_lead_nonce', 'chemventure_refresh_lead_nonce' );
+add_action( 'wp_ajax_chemventure_lead_nonce', 'chemventure_refresh_lead_nonce' );
+
+function chemventure_lead_string( $raw, $key, $limit ) {
+    $value = $raw[$key] ?? '';
+    if ( ! is_string( $value ) || strlen( $value ) > $limit * 4 ) {
+        wp_send_json_error( array( 'message' => 'Please check the length and format of your details.' ), 422 );
+    }
+    return $value;
+}
+
+// Never keep arbitrary query strings, fragments or credentials in lead URLs.
+function chemventure_clean_attribution_url( $value, $origin_only = false ) {
+    $parts = wp_parse_url( $value );
+    if ( ! is_array( $parts ) || empty( $parts['host'] ) || ! in_array( strtolower( $parts['scheme'] ?? '' ), array( 'http', 'https' ), true ) ) {
+        return '';
+    }
+    return esc_url_raw( strtolower( $parts['scheme'] ) . '://' . $parts['host'] . ( isset( $parts['port'] ) ? ':' . absint( $parts['port'] ) : '' ) . ( $origin_only ? '' : ( $parts['path'] ?? '/' ) ) );
+}
+
+
 /**
  * Lead form submission endpoint.
  */
 function chemventure_submit_lead() {
-    check_ajax_referer( 'chemventure_submit_lead', 'nonce' );
+    chemventure_lead_post_only();
+    if ( ! isset( $_POST['nonce'] ) || ! is_string( $_POST['nonce'] ) || ! check_ajax_referer( 'chemventure_submit_lead', 'nonce', false ) ) {
+        wp_send_json_error( array( 'code' => 'expired_nonce', 'message' => 'Your session expired. Please try again.' ), 403 );
+    }
 
     $raw = wp_unslash( $_POST );
+    $limits = array( 'website' => 200, 'name' => 120, 'company' => 160, 'phone' => 60, 'email' => 190, 'product' => 100, 'requirement' => 4000, 'utm_source' => 160, 'utm_medium' => 160, 'utm_campaign' => 160, 'utm_content' => 160, 'utm_term' => 160, 'optional_consent' => 10, 'gclid' => 300, 'fbclid' => 300, 'landing_url' => 500, 'referrer' => 500 );
+    foreach ( $limits as $key => $limit ) {
+        $raw[$key] = chemventure_lead_string( $raw, $key, $limit );
+        $length = function_exists( 'mb_strlen' ) ? mb_strlen( $raw[$key], 'UTF-8' ) : strlen( $raw[$key] );
+        if ( $length > $limit ) {
+            wp_send_json_error( array( 'message' => 'One or more fields are too long.' ), 422 );
+        }
+    }
 
     // Honeypot submissions are silently accepted without storing anything.
     if ( ! empty( $raw['website'] ) ) {
@@ -86,7 +153,7 @@ function chemventure_submit_lead() {
     }
 
     $phone_digits = preg_replace( '/\D+/', '', $phone );
-    if ( strlen( $phone_digits ) < 7 || strlen( $phone_digits ) > 15 ) {
+    if ( ! preg_match( '/^\+?[0-9() .-]+$/', $phone ) || strlen( $phone_digits ) < 7 || strlen( $phone_digits ) > 15 ) {
         wp_send_json_error(
             array( 'message' => __( 'Please enter a valid phone number with country code if needed.', 'chemventure' ) ),
             422
@@ -133,12 +200,14 @@ function chemventure_submit_lead() {
         array(
             'post_type'   => 'cv_lead',
             'post_status' => 'publish',
-            'post_title'  => $lead_title,
+            'post_title'  => wp_slash( $lead_title ),
+            'comment_status' => 'closed',
+            'ping_status' => 'closed',
         ),
         true
     );
 
-    if ( is_wp_error( $lead_id ) ) {
+    if ( ! $lead_id || is_wp_error( $lead_id ) ) {
         wp_send_json_error(
             array( 'message' => __( 'We could not save your request right now. Please try again or contact the team directly.', 'chemventure' ) ),
             500
@@ -157,14 +226,14 @@ function chemventure_submit_lead() {
         'utm_campaign' => sanitize_text_field( $raw['utm_campaign'] ?? '' ),
         'utm_content'  => sanitize_text_field( $raw['utm_content'] ?? '' ),
         'utm_term'     => sanitize_text_field( $raw['utm_term'] ?? '' ),
-        'gclid'        => sanitize_text_field( $raw['gclid'] ?? '' ),
-        'fbclid'       => sanitize_text_field( $raw['fbclid'] ?? '' ),
-        'landing_url'  => esc_url_raw( $raw['landing_url'] ?? '' ),
-        'referrer'     => esc_url_raw( $raw['referrer'] ?? '' ),
+        'gclid'        => 'granted' === $raw['optional_consent'] ? sanitize_text_field( $raw['gclid'] ) : '',
+        'fbclid'       => 'granted' === $raw['optional_consent'] ? sanitize_text_field( $raw['fbclid'] ) : '',
+        'landing_url'  => chemventure_clean_attribution_url( $raw['landing_url'] ),
+        'referrer'     => chemventure_clean_attribution_url( $raw['referrer'], true ),
     );
 
     foreach ( $fields as $key => $value ) {
-        update_post_meta( $lead_id, '_cv_' . $key, $value );
+        update_post_meta( $lead_id, '_cv_' . $key, wp_slash( $value ) );
     }
 
     update_post_meta( $lead_id, '_cv_status', 'new' );
@@ -246,7 +315,7 @@ function chemventure_send_lead_notification( $lead_id, $fields ) {
 
     $headers = array();
     if ( ! empty( $fields['email'] ) ) {
-        $headers[] = 'Reply-To: ' . $fields['name'] . ' <' . $fields['email'] . '>';
+        $headers[] = 'Reply-To: ' . $fields['email'];
     }
 
     return wp_mail( $recipient, $subject, implode( "\n", $lines ), $headers );
@@ -334,7 +403,7 @@ function chemventure_save_lead_status( $post_id ) {
         return;
     }
 
-    if ( ! current_user_can( 'edit_post', $post_id ) ) {
+    if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'edit_post', $post_id ) ) {
         return;
     }
 
@@ -437,7 +506,7 @@ function chemventure_lead_export_page() {
  */
 function chemventure_safe_csv_cell( $value ) {
     $value = (string) $value;
-    if ( preg_match( '/^[\x00-\x20]*[=+\-@]/', $value ) ) {
+    if ( preg_match( '/^[\x00-\x20\x{FEFF}\p{Z}]*[=+\-@＝＋－＠]/u', $value ) || preg_match( '/^[\t\r\n]/', $value ) ) {
         return "'" . $value;
     }
     return $value;

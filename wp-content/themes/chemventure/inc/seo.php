@@ -98,7 +98,7 @@ function chemventure_output_schema() {
     $organization_name = chemventure_mod( 'organization_name', 'ChemVenture India Private Limited' );
     $phone             = chemventure_mod( 'contact_phone', '' );
     $email             = chemventure_mod( 'contact_email', '' );
-    $logo              = chemventure_social_image_url();
+    $logo              = wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo', 0 ), 'full' ) ?: CHEMVENTURE_THEME_URI . '/assets/images/green-paints-logo.png';
 
     $organization = array(
         '@type' => 'Organization',

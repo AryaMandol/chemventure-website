@@ -390,3 +390,25 @@ html.no-js [data-reveal] { opacity: 1; transform: none; }
   .product-support { display: block; }
   .product-support a { display: inline-block; margin-top: 8px; }
 }
+
+/* Release candidate: finish and accessibility refinements. */
+.hero-copy { max-width: 760px; }
+.hero-copy h1 { font-size: clamp(38px, 4.2vw, 60px); max-width: 760px; }
+.about-strength { grid-template-columns: minmax(112px, 145px) minmax(0, 1fr); }
+.media-caption, .operations-caption { max-width: calc(100% - 28px); overflow-wrap: anywhere; }
+.enquiry-support { background: transparent; border: 0; border-top: 1px solid #cdd9d0; padding: 18px 0 0; border-radius: 0; }
+.benefit-item::before { display: none; }
+.benefit-item { padding-left: 0; }
+.enquiry-form input::placeholder, .enquiry-form textarea::placeholder { color: #59665d; opacity: 1; }
+.enquiry-form button[disabled]:not(.is-loading) { cursor: not-allowed; }
+@media (max-width: 720px) {
+  .hero { min-height: 0; }
+  .hero-content { padding-block: 56px; }
+  .hero-copy h1 { font-size: clamp(34px, 8.8vw, 43px); }
+  .proof-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .proof-item, .proof-item:first-child, .proof-item:nth-child(3) { padding: 15px 10px; }
+  .proof-item:nth-child(odd) { padding-left: 0; border-right: 1px solid rgba(255,255,255,.14); }
+  .proof-item:nth-child(n+3) { border-bottom: 0; }
+  .proof-item strong { font-size: 14px; }
+  .about-strength { grid-template-columns: 1fr; }
+}
